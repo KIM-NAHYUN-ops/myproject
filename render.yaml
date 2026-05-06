@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: kimnaa-backend
+    env: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 8080
+
+  - type: static
+    name: kimnaa-frontend
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build:deploy
+    staticPublishPath: dist
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: kimnaa-backend
+          envVarKey: RENDER_EXTERNAL_URL

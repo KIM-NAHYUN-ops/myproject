@@ -1,0 +1,33 @@
+﻿import type { Metadata } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import './globals.css'
+
+const geist = Geist({ 
+  subsets: ["latin"],
+  variable: '--font-geist'
+});
+const geistMono = Geist_Mono({ 
+  subsets: ["latin"],
+  variable: '--font-geist-mono'
+});
+
+export const metadata: Metadata = {
+  title: '양근당파 Studio',
+  description: '양근당파 Studio 포트폴리오와 커미션 안내',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="ko">
+      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  )
+}
