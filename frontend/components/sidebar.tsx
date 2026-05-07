@@ -1,12 +1,11 @@
 "use client"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Home, Image, BookOpen, FileText, Mail, Menu, Settings2, X } from "lucide-react"
 import { useEffect, useState } from "react"
 import { HOME_SETTINGS_UPDATED_EVENT, getDefaultHomeSettings, getHomeSettings, type HomeSettings } from "@/lib/store"
 import { HomeSettingsModal } from "./home-settings-modal"
+import { navigateTo, usePathname } from "@/lib/navigation"
 
 const menuItems = [
   { name: "메인홈", href: "/", icon: Home },
@@ -36,6 +35,11 @@ export function Sidebar() {
 
   const siteInitial = homeSettings.siteName.trim().charAt(0) || "양"
 
+  const handleNavigate = (href: string) => {
+    navigateTo(href)
+    setIsMobileOpen(false)
+  }
+
   return (
     <>
       {/* Mobile menu button */}
@@ -63,7 +67,14 @@ export function Sidebar() {
       >
         <div className="flex h-full flex-col">
           <div className="p-3 md:p-4">
-            <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-2xl px-2 py-2 transition-colors hover:bg-sidebar-accent/60">
+            <a
+              href="/"
+              onClick={(event) => {
+                event.preventDefault()
+                handleNavigate("/")
+              }}
+              className="flex items-center gap-3 rounded-2xl px-2 py-2 transition-colors hover:bg-sidebar-accent/60"
+            >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-sm font-bold text-primary-foreground shadow-sm">
                 {siteInitial}
               </span>
@@ -73,7 +84,7 @@ export function Sidebar() {
                 </h1>
                 <p className="truncate text-xs text-muted-foreground">Portfolio</p>
               </div>
-            </Link>
+            </a>
           </div>
 
           <nav className="flex-1 px-2 py-4">
@@ -83,9 +94,12 @@ export function Sidebar() {
                 const Icon = item.icon
                 return (
                   <li key={item.href}>
-                    <Link
+                    <a
                       href={item.href}
-                      onClick={() => setIsMobileOpen(false)}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        handleNavigate(item.href)
+                      }}
                       className={cn(
                         "flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium transition-all duration-200",
                         "justify-start md:justify-center md:group-hover:justify-start",
@@ -98,7 +112,7 @@ export function Sidebar() {
                       <span className="min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 md:max-w-0 md:opacity-0 md:group-hover:max-w-[10rem] md:group-hover:opacity-100">
                         {item.name}
                       </span>
-                    </Link>
+                    </a>
                   </li>
                 )
               })}

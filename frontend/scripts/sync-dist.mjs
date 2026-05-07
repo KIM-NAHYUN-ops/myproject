@@ -1,18 +1,29 @@
-import { cp, mkdir, rm } from "fs/promises"
-import { dirname, join, resolve } from "path"
-import { fileURLToPath } from "url"
+import { cp, mkdir, rm, access } from 'fs/promises'
+import { constants } from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
-const frontendRoot = dirname(fileURLToPath(import.meta.url))
-const projectRoot = resolve(frontendRoot, "..")
-const sourceDistPath = join(projectRoot, "out")
-const frontendDistPath = join(projectRoot, "dist")
-const backendDistPath = resolve(projectRoot, "..", "backend", "dist")
+const scriptDir = path.dirname(fileURLToPath(import.meta.url))
+const frontendRoot = path.resolve(scriptDir, '..')
+const repoRoot = path.resolve(frontendRoot, '..')
+const sourceDir = path.join(frontendRoot, 'dist')
+const backendDistDir = path.join(repoRoot, 'backend', 'dist')
 
-async function syncDirectory(targetPath) {
-  await rm(targetPath, { recursive: true, force: true })
-  await mkdir(dirname(targetPath), { recursive: true })
-  await cp(sourceDistPath, targetPath, { recursive: true })
+async function exists(targetPath) {
+  try {
+    await access(targetPath, constants.F_OK)
+    return true
+  } catch {
+    return false
+  }
 }
 
-await syncDirectory(frontendDistPath)
-await syncDirectory(backendDistPath)
+if (!(await exists(sourceDir))) {
+  throw new Error(`Build output not found at ${sourceDir}. Run vite build first.`)
+}
+
+await rm(backendDistDir, { recursive: true, force: true })
+await mkdir(backendDistDir, { recursive: true })
+await cp(sourceDir, backendDistDir, { recursive: true })
+
+console.log(`Synced static build to ${backendDistDir}`)

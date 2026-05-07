@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
-import Image from "next/image"
+import Image from "@/components/image"
 import {
   getDefaultHomeSettings,
   getHomeSettings,

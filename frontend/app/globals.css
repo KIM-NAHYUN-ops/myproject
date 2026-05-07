@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --font-geist: "Noto Sans KR", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --background: oklch(0.99 0.01 85);
   --foreground: oklch(0.25 0.02 60);
   --card: oklch(1 0 0);
@@ -88,6 +90,10 @@
   * {
     border-color: var(--border);
     outline-color: hsl(var(--ring) / 0.5);
+  }
+
+  body {
+    font-family: var(--font-geist);
   }
 }
 

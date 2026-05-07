@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Image from "next/image"
+import Image from "@/components/image"
 import { PageLayout } from "@/components/page-layout"
 import { AdminModal } from "@/components/admin-modal"
 import { PostForm } from "@/components/post-form"

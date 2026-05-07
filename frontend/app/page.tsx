@@ -1,7 +1,7 @@
 ﻿"use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
+import Image from "@/components/image"
 import { PageLayout } from "@/components/page-layout"
 import { Badge } from "@/components/ui/badge"
 import { getDefaultHomeSettings, getHomeSettings, getProfile, HOME_SETTINGS_UPDATED_EVENT, type HomeSettings } from "@/lib/store"

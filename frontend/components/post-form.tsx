@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { FieldGroup, Field, FieldLabel } from "@/components/ui/field"
 import { addPost, type Post } from "@/lib/store"
 import { selectableSiteImages, resolveSelectableSiteImage } from "@/lib/site-assets"
-import Image from "next/image"
+import Image from "@/components/image"
 
 interface PostFormProps {
   isOpen: boolean
